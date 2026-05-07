@@ -1,0 +1,23 @@
+import React from "react";
+import { createRoot } from "react-dom/client";
+import { AppUiProvider } from "@canva/app-ui-kit";
+import type { DesignEditorIntent } from "@canva/intents/design";
+import { prepareDesignEditor } from "@canva/intents/design";
+import { App } from "./app";
+import "@canva/app-ui-kit/styles.css";
+
+async function render() {
+  const root = createRoot(document.getElementById("root") as Element);
+  root.render(
+    <AppUiProvider>
+      <App />
+    </AppUiProvider>
+  );
+}
+
+const designEditor: DesignEditorIntent = { render };
+prepareDesignEditor(designEditor);
+
+if (module.hot) {
+  module.hot.accept("./app", render);
+}
